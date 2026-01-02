@@ -1,0 +1,127 @@
+{% extends "Admin/adminbase.html" %}
+
+{% block contents %}
+<div class="container mt-5">
+  <h1 class="text-center mb-4">Admin Graphs</h1>
+  
+  <!-- Responsive 2x2 Graph Layout -->
+  <div class="row g-4">
+
+    <!-- Gender Distribution -->
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title text-center">Gender Distribution</h5>
+          <canvas id="genderChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- BMI Category Distribution -->
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title text-center">BMI Category Distribution</h5>
+          <canvas id="bmiChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Blood Pressure Distribution -->
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title text-center">Blood Pressure Distribution</h5>
+          <canvas id="bpChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Prediction Results -->
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title text-center">Prediction Results</h5>
+          <canvas id="resultChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  // Gender Chart
+  const genderCtx = document.getElementById('genderChart').getContext('2d');
+  new Chart(genderCtx, {
+    type: 'pie',
+    data: {
+      labels: {{ gender_labels|safe }},
+      datasets: [{
+        label: 'Gender Distribution',
+        data: {{ gender_counts|safe }},
+        backgroundColor: ['#FF6384', '#36A2EB'],
+      }]
+    }
+  });
+
+  // BMI Chart
+  const bmiCtx = document.getElementById('bmiChart').getContext('2d');
+  new Chart(bmiCtx, {
+    type: 'bar',
+    data: {
+      labels: {{ bmi_labels|safe }},
+      datasets: [{
+        label: 'BMI Distribution',
+        data: {{ bmi_counts|safe }},
+        backgroundColor: ['#4BC0C0', '#FF9F40', '#FFCD56', '#36A2EB'],
+      }]
+    },
+    options: {
+      responsive: true,
+      scales: {
+        x: { title: { display: true, text: 'BMI Category' }},
+        y: { title: { display: true, text: 'Count' }}
+      }
+    }
+  });
+
+  // Blood Pressure Chart
+  const bpCtx = document.getElementById('bpChart').getContext('2d');
+  new Chart(bpCtx, {
+    type: 'line',
+    data: {
+      labels: {{ bp_labels|safe }},
+      datasets: [{
+        label: 'Blood Pressure Distribution',
+        data: {{ bp_counts|safe }},
+        borderColor: '#FF6384',
+        tension: 0.1,
+        fill: false,
+      }]
+    },
+    options: {
+      responsive: true,
+      scales: {
+        x: { title: { display: true, text: 'Blood Pressure' }},
+        y: { title: { display: true, text: 'Count' }}
+      }
+    }
+  });
+
+  // Prediction Results Chart
+  const resultCtx = document.getElementById('resultChart').getContext('2d');
+  new Chart(resultCtx, {
+    type: 'doughnut',
+    data: {
+      labels: {{ result_labels|safe }},
+      datasets: [{
+        label: 'Prediction Results',
+        data: {{ result_counts|safe }},
+        backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56'],
+      }]
+    }
+  });
+</script>
+{% endblock %}
